@@ -1,0 +1,17 @@
+CREATE DATABASE `OB-HAVO`;
+USE `OB-HAVO`;
+
+CREATE TABLE users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    telegram_id VARCHAR(255) NOT NULL UNIQUE,
+    fullname VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE cities(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+
+    CONSTRAINT unique_city_name_per_user UNIQUE(user, name),
+    CONSTRAINT fk_user FOREIGN KEY (user) REFERENCES users(id) ON DELETE CASCADE
+);
